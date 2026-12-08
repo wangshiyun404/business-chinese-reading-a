@@ -1,7 +1,34 @@
 /* A small optional video entrance; original course data and teaching state stay authoritative. */
 (function(){
  'use strict';
+
+ const textbookVideos = {
+  '3/kewen': {title: '入职培训 · 课文视频', file: 'lesson03-reading.mp4'},
+  '5/duihua': {title: '会见客户 · 会话视频', file: 'lesson05-dialogue.mp4'}
+ };
+ function mountTextbookVideo() {
+  const state = window.BusinessBook.getState();
+  const clip = textbookVideos[state.lesson + '/' + state.section];
+  if (state.view !== 'lesson' || !clip) return;
+  const body = document.getElementById('sec-body');
+  const heading = body && body.querySelector('.sec-title');
+  if (!heading || body.querySelector('.textbook-video')) return;
+
+  const figure = document.createElement('figure');
+  figure.className = 'card textbook-video';
+  const caption = document.createElement('figcaption');
+  caption.textContent = clip.title;
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = 'metadata';
+  video.setAttribute('aria-label', clip.title);
+  video.src = 'assets/videos/' + clip.file;
+  figure.append(caption, video);
+  heading.after(figure);
+ }
  function mount(){
+  mountTextbookVideo();
   if(location.protocol!=='file:')return; /* 视频在教师本机，在线版不显示 */
   const row=document.querySelector('.rl-page .rl-actions');
   if(!row||row.querySelector('[data-lesson-video]'))return;

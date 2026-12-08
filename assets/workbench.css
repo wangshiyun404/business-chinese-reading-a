@@ -88,3 +88,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .subnav { flex-wrap:nowrap; overflow-x:auto; }
   .subnav .chip { flex:none; }
 }
+
+/* 课文与会话的配套视频 */
+.textbook-video { margin: 0 0 16px; }
+.textbook-video figcaption { margin-bottom: .6em; font-weight: 700; color: var(--primary); }
+.textbook-video video { display: block; width: 100%; max-height: 65vh; aspect-ratio: 7 / 4; background: #151515; object-fit: contain; }
+@media print { .textbook-video { display: none; } }
