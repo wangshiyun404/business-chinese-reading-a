@@ -227,6 +227,7 @@ main { flex: 1; overflow-y: auto; padding: 0 0 80px; scroll-behavior: smooth; }
 .vface.front .vflip { position: absolute; right: 12px; bottom: 10px; font-size: 11px; color: #b7ad99; }
 .vface.back { transform: rotateY(180deg); background: #fbf7ee; }
 .vface.back .vpinyin { font-size: 15px; color: var(--primary); font-weight: 600; margin-bottom: 6px; }
+.vface.back .vword { font-family: "Songti SC", serif; font-size: calc(20px * var(--reading-scale, 1)); font-weight: 700; line-height: 1.3; margin-bottom: 4px; overflow-wrap: anywhere; }
 .vface.back .vdef { font-size: 12.5px; line-height: 1.65; color: #4a4437; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
 .vtools { margin-bottom: 14px; display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink-2); }
 .mini-btn {
@@ -846,7 +847,8 @@ const BOOK_DATA = {"meta": {"book": "新商务汉语精读教程（上册）", "
     items.forEach(function (w) {
       h += '<div class="vcard"><div class="vcard-inner">' +
         '<div class="vface front"><div class="vword">' + esc(w.word) + '</div><div class="vpos">' + esc(w.pos) + '</div><div class="vflip">点击翻面 ⟲</div></div>' +
-        '<div class="vface back"><div class="vpinyin">' + esc(w.pinyin) + '　<span style="color:#a08c5a;font-size:12px">' + esc(w.pos) + '</span></div><div class="vdef">' + esc(w.def) + "</div></div>" +
+        '<div class="vface back"><div class="vpinyin">' + esc(w.pinyin) + '　<span style="color:#a08c5a;font-size:12px">' + esc(w.pos) + '</span></div>' +
+        '<div class="vword">' + esc(w.word) + '</div><div class="vdef">' + esc(w.def) + "</div></div>" +
         "</div></div>";
     });
     return h + "</div>";
