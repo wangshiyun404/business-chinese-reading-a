@@ -210,9 +210,13 @@ main { flex: 1; overflow-y: auto; padding: 0 0 80px; scroll-behavior: smooth; }
 
 /* 生词卡 */
 .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-.vcard { perspective: 900px; height: 132px; cursor: pointer; }
+.vcard {
+  perspective: 900px; height: 132px; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.vcard:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: var(--radius); }
 .vcard-inner {
-  position: relative; width: 100%; height: 100%;
+  display: block; position: relative; width: 100%; height: 100%;
   transition: transform .45s; transform-style: preserve-3d;
 }
 .vcard.flipped .vcard-inner { transform: rotateY(180deg); }
@@ -234,6 +238,14 @@ main { flex: 1; overflow-y: auto; padding: 0 0 80px; scroll-behavior: smooth; }
   font-size: calc(14px * var(--reading-scale, 1)); line-height: 1.65;
   color: var(--ink); overflow-wrap: anywhere;
 }
+.vexample-toggle {
+  align-self: flex-start; margin-top: 10px; color: var(--primary); font-weight: 600;
+  font-size: calc(13px * var(--reading-scale, 1)); line-height: 1.6;
+}
+@media print {
+  .vexample[hidden] { display: block; }
+  .vexample-toggle { display: none; }
+}
 .vexample-label { margin-right: .5em; font-size: .85em; color: var(--ink-2); }
 .vexample strong { color: var(--primary); }
 @keyframes vocab-example-in {
@@ -241,7 +253,7 @@ main { flex: 1; overflow-y: auto; padding: 0 0 80px; scroll-behavior: smooth; }
   to { opacity: 1; transform: translateY(0); }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .vcard.flipped .vexample { animation: vocab-example-in .28s ease-out .45s both; }
+  .vcard.example-open .vexample { animation: vocab-example-in .28s ease-out both; }
 }
 @media (prefers-reduced-motion: reduce) {
   .vcard-inner { transition: none; }
@@ -860,19 +872,31 @@ const BOOK_DATA = {"meta": {"book": "新商务汉语精读教程（上册）", "
 
   /* ---- 生词 ---- */
   function renderVocabCards(items) {
-    var h = '<div class="vtools">点击卡片翻面，查看拼音、释义和例句 <button class="mini-btn" id="flip-all">全部翻转</button></div><div class="vgrid">';
-    items.forEach(function (w) {
-      var example = w.example ? '<p class="vexample"><span class="vexample-label">例句</span>' +
-        w.example.split(w.word).map(esc).join('<strong>' + esc(w.word) + '</strong>') + '</p>' : '';
-      h += '<div class="vcard"><div class="vcard-inner">' +
-        '<div class="vface front"><div class="vword">' + esc(w.word) + '</div><div class="vpos">' + esc(w.pos) + '</div><div class="vflip">点击翻面 ⟲</div></div>' +
-        '<div class="vface back"><div class="vpinyin">' + esc(w.pinyin) + '　<span style="color:#a08c5a;font-size:12px">' + esc(w.pos) + '</span></div>' +
-        '<div class="vword">' + esc(w.word) + '</div><div class="vdef">' + esc(w.def) + '</div>' +
-        example + '</div>' +
-        "</div></div>";
+    var h = '<div class="vtools">点击生词看释义，再点「显示例句」。 <button class="mini-btn" id="flip-all">全部翻转</button></div><div class="vgrid">';
+    items.forEach(function (w, i) {
+      var exampleId = 'vexample-' + i;
+      var example = w.example ? '<span hidden class="vexample" id="' + exampleId + '"><span class="vexample-label">例句</span>' +
+        w.example.split(w.word).map(esc).join('<strong>' + esc(w.word) + '</strong>') + '</span>' +
+        '<span class="vexample-toggle">↓ 显示例句</span>' : '';
+      h += '<button type="button" class="vcard"' + (w.example ? ' aria-controls="' + exampleId + '" aria-expanded="false"' : '') + '><span class="vcard-inner">' +
+        '<span class="vface front"><span class="vword">' + esc(w.word) + '</span><span class="vpos">' + esc(w.pos) + '</span><span class="vflip">点击翻面 ⟲</span></span>' +
+        '<span class="vface back"><span class="vpinyin">' + esc(w.pinyin) + '　<span style="color:#a08c5a;font-size:12px">' + esc(w.pos) + '</span></span>' +
+        '<span class="vword">' + esc(w.word) + '</span><span class="vdef">' + esc(w.def) + '</span>' + example + '</span>' +
+        '</span></button>';
     });
     return h + "</div>";
   }
+
+  function setVocabCard(card, flipped, showExample) {
+    card.classList.toggle("flipped", flipped);
+    var example = card.querySelector(".vexample");
+    if (!example) return;
+    card.classList.toggle("example-open", showExample);
+    card.setAttribute("aria-expanded", String(showExample));
+    example.hidden = !showExample;
+    card.querySelector(".vexample-toggle").textContent = showExample ? "↶ 翻回正面" : "↓ 显示例句";
+  }
+
   function renderVocab(items) { return renderVocabCards(items); }
 
   /* ---- 语言点 ---- */
@@ -1094,18 +1118,29 @@ const BOOK_DATA = {"meta": {"book": "新商务汉语精读教程（上册）", "
     el.textContent = answered ? "已答 " + answered + " / " + total + " · 答对 " + correct : "";
   }
 
+  main.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown" && !e.repeat && e.target.matches('.vcard.flipped[aria-expanded="false"]')) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+
   main.addEventListener("click", function (e) {
     /* 语言点折叠 */
     var lpHead = e.target.closest(".lp-head");
     if (lpHead) { lpHead.parentElement.classList.toggle("open"); return; }
 
-    /* 生词翻转 */
+    /* 生词卡依次显示词语、释义、例句，再回到正面。 */
     var vc = e.target.closest(".vcard");
-    if (vc) { vc.classList.toggle("flipped"); return; }
+    if (vc) {
+      var reveal = vc.classList.contains("flipped") && vc.getAttribute("aria-expanded") === "false";
+      setVocabCard(vc, reveal || !vc.classList.contains("flipped"), reveal);
+      return;
+    }
     if (e.target.id === "flip-all") {
-      var cards = document.querySelectorAll(".vgrid .vcard");
-      var allFlipped = cards.length && document.querySelectorAll(".vgrid .vcard.flipped").length === cards.length;
-      cards.forEach(function (c) { c.classList.toggle("flipped", !allFlipped); });
+      var cards = main.querySelectorAll(".vgrid .vcard");
+      var allFlipped = cards.length && main.querySelectorAll(".vgrid .vcard.flipped").length === cards.length;
+      cards.forEach(function (card) { setVocabCard(card, !allFlipped, false); });
       return;
     }
 
