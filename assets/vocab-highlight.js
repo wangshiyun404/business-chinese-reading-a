@@ -48,7 +48,7 @@
       var mk = document.createElement("mark");
       mk.className = "vhl vhl-" + kind;
       mk.setAttribute("data-vhl", m.pats[g - 1].i);
-      mk.title = w.word + "　" + (w.pinyin || "") + "\n" + (w.pos ? "〔" + w.pos + "〕" : "") + (w.def || "");
+      mk.title = w.word + "　" + (w.pinyin || "") + "\n" + (w.pos ? "〔" + w.pos + "〕" : "") + (w.def || "") + (w.en ? "\n" + w.en : "");
       mk.textContent = r[0];
       frag.appendChild(mk);
       last = r.index + r[0].length; hit = true;
@@ -62,7 +62,7 @@
   function legend(kind, n, total) {
     var name = kind === "d" ? "会话生词" : "课文生词";
     return '<div class="vhl-legend" data-vhl-legend><span class="vhl-sw vhl-' + kind + '">' + name + "</span>" +
-      "<span>本部分 " + total + " 个生词，正文中标出 " + n + " 个</span><span class=\"vhl-tip\">点击高亮词可看拼音和释义 · 顶栏“生词高亮”可开关</span></div>";
+      "<span>本部分 " + total + " 个生词，正文中标出 " + n + " 个</span><span class=\"vhl-tip\">悬停或点击高亮词可看拼音和中英文释义 · 顶栏“生词高亮”可开关</span></div>";
   }
 
   function apply() {
@@ -99,6 +99,7 @@
     pop.setAttribute("role", "tooltip");
     pop.innerHTML = '<div class="vhl-pop-w">' + esc(w.word) + '<span class="vhl-pop-py">' + esc(w.pinyin || "") + "</span></div>" +
       (w.pos ? '<div class="vhl-pop-pos">' + esc(w.pos) + "</div>" : "") + '<div class="vhl-pop-def">' + esc(w.def || "") + "</div>" +
+      (w.en ? '<div class="ven" lang="en">' + esc(w.en) + '</div>' : '') +
       '<div class="vhl-pop-src">第' + CN[st.lesson - 1] + "课 · " + (mk.classList.contains("vhl-d") ? "会话生词" : "课文生词") + "</div>";
     document.body.appendChild(pop);
     var r = mk.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
