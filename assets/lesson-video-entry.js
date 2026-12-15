@@ -4,8 +4,8 @@
 
  const textbookVideos = {
   '3/kewen': {title: '入职培训 · 课文视频', file: 'lesson03-reading.mp4?v=87a3e7c5', poster: 'lesson03-reading-cover.jpg'},
-  '5/duihua': {title: '会见客户 · 会话视频', file: 'lesson05-dialogue.mp4'},
-  '5/kewen': {title: '会见客户 · 课文视频', file: 'lesson05-reading.mp4'}
+  '5/duihua': {title: '会见客户 · 会话视频', file: 'lesson05-dialogue.mp4', poster: 'lesson05-dialogue-cover.jpg'},
+  '5/kewen': {title: '会见客户 · 课文视频', file: 'lesson05-reading.mp4', poster: 'lesson05-reading-cover.jpg'}
  };
  function mountTextbookVideo() {
   const state = window.BusinessBook.getState();
