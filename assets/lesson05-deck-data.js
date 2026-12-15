@@ -2788,7 +2788,7 @@ window.LESSON05_DECK = {
       "kind": "yyd_vs",
       "maxStep": 4,
       "left": {
-        "word": "毕竟 bìjìng (after all)",
+        "word": "毕竟 bì jìng (after all)",
         "rule": "⬅️ 往回看【根本原因或不可否认的事实】",
         "ok": [
           "毕竟他是我的弟弟",
@@ -2799,7 +2799,7 @@ window.LESSON05_DECK = {
         ]
       },
       "right": {
-        "word": "终究 zhōngjiū (eventually)",
+        "word": "终究 zhōng jiū (eventually)",
         "rule": "➡️ 往后看【最终必然发生的结果】",
         "ok": [
           "不负责任终究会出问题",
@@ -2818,7 +2818,7 @@ window.LESSON05_DECK = {
         ],
         [
           "(3) ______ 是你的终究是你的，不是你的强求也无法得到。",
-          "终究 / 毕竟"
+          "毕竟（前用“毕竟”避免与后文“终究”重复）"
         ],
         [
           "(4) 这件衣服很漂亮，但是 ______ 已经过时了。",
@@ -2838,11 +2838,11 @@ window.LESSON05_DECK = {
       "kind": "yyd_vs",
       "maxStep": 3,
       "left": {
-        "word": "资料 zīliào (reference data)",
-        "rule": "仅指查阅参考用的【信息、数据、文献】（只指物）",
+        "word": "资料 zī liào (data / means of living)",
+        "rule": "① 查阅用的【信息、数据、文献】 ② 生产/生活必需品（只指物）",
         "ok": [
           "查阅经济发展资料",
-          "客户宣传资料"
+          "生活资料 / 生产资料"
         ],
         "bad": [
           "× 建筑资料",
@@ -2850,11 +2850,11 @@ window.LESSON05_DECK = {
         ]
       },
       "right": {
-        "word": "材料 cáiliào (material / makings)",
-        "rule": "① 文件材料 ② 实物【原材料】 ③ 【适合做某事的人才】",
+        "word": "材料 cái liào (material / makings)",
+        "rule": "① 文件材料 ② 制造用的实物【原材料】 ③【适合做某事的人才】",
         "ok": [
           "原材料供应不足",
-          "生活材料充足",
+          "建筑材料",
           "做运动员的好材料"
         ],
         "bad": []
@@ -2866,7 +2866,7 @@ window.LESSON05_DECK = {
         ],
         [
           "(2) 在中国市场上，生活 ______ 供应充足，价格也比较便宜。",
-          "材料"
+          "资料（“生活资料”为固定搭配）"
         ],
         [
           "(3) 他从小就跑得很快，是做运动员的 ______。",
@@ -2930,7 +2930,7 @@ window.LESSON05_DECK = {
       "kind": "yyd_vs",
       "maxStep": 3,
       "left": {
-        "word": "精致 jīngzhì (finely crafted)",
+        "word": "精致 jīng zhì (finely crafted)",
         "rule": "侧重形容【做工、细节、构思】精巧细致",
         "ok": [
           "旗袍做工很精致",
@@ -2939,7 +2939,7 @@ window.LESSON05_DECK = {
         "bad": []
       },
       "right": {
-        "word": "精美 jīngměi (gorgeous-looking)",
+        "word": "精美 jīng měi (gorgeous-looking)",
         "rule": "侧重形容【外观、包装、印刷】漂亮好看",
         "ok": [
           "酒的包装很精美",
@@ -2954,7 +2954,7 @@ window.LESSON05_DECK = {
         ],
         [
           "(2) 其实，看起来 ______ 的食品，营养未必丰富。",
-          "精美"
+          "精美 / 精致（“看起来”侧重外观用精美，日常“精致”亦可）"
         ],
         [
           "(3) 这种酒的包装很 ______。",
@@ -2974,7 +2974,7 @@ window.LESSON05_DECK = {
       "kind": "yyd_vs",
       "maxStep": 3,
       "left": {
-        "word": "确实 quèshí (indeed / verified)",
+        "word": "确实 què shí (indeed / verified)",
         "rule": "对【客观情况的真实性】表示肯定，多指事",
         "ok": [
           "这个消息确实吗？",
@@ -2985,7 +2985,7 @@ window.LESSON05_DECK = {
         ]
       },
       "right": {
-        "word": "实在 shízài (honest / truly)",
+        "word": "实在 shí zài (honest / truly)",
         "rule": "① 形容人【诚实老实】 ② 带主观感叹",
         "ok": [
           "他这个人心眼儿很实在",
