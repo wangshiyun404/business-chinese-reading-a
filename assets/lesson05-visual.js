@@ -464,7 +464,7 @@
     return '<div class="l5-cols-2" style="grid-template-columns:60fr 40fr">' +
       '<div class="l5-panel">' +
         '<div class="l5-panel-title">' +
-          '<span>课文对话精读（词汇区隔 · 音节留空标音）</span>' +
+          '<span>课文对话精读</span>' +
           '<div style="display:flex;gap:8px">' +
             '<button type="button" class="l5-voice-btn" data-action="play-scene">▶ 连续分角色朗读</button>' +
             '<button type="button" class="l5-voice-btn ' + (mutedRole ? 'playing' : '') + '" data-action="mute-role">' + (mutedRole ? '👁 恢复显示' : '🎭 遮住「' + esc(sl.muteTarget) + '」') + '</button>' +
@@ -759,7 +759,7 @@
     return '<div class="l5-cols-2" style="grid-template-columns:60fr 40fr">' +
       '<div class="l5-panel">' +
         '<div class="l5-panel-title">' +
-          '<span>课文原文精读（词汇区隔 · 音节留空标音）</span>' +
+          '<span>课文原文精读</span>' +
           '<div style="display:flex;gap:8px">' +
             '<button type="button" class="l5-voice-btn" data-voice="' + esc(sl.clip) + '">🔊 慢速朗读本段</button>' +
             (sl.clip2 ? '<button type="button" class="l5-voice-btn" data-voice="' + esc(sl.clip2) + '">🔊 朗读下一段</button>' : '') +
@@ -979,7 +979,6 @@
             '<span class="l5-part-pill">' + esc(sl.part) + '</span>' +
             '<h1 class="l5-slide-title">' + esc(sl.title) + '</h1>' +
           '</div>' +
-          '<div class="l5-slide-sub">' + esc(sl.sub) + '</div>' +
         '</div>' +
         '<div class="l5-slide-body">' + renderSlideContent(sl) + '</div>' +
       '</div>' +
