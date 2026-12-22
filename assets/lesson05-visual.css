@@ -885,22 +885,30 @@ body.l5-no-py .l5-ruby-para.compact {
   gap: 5px 12px;
 }
 .l5-dual-card.compact-ex {
-  padding: clamp(11px, 1.05vw, 15px) clamp(14px, 1.25vw, 18px);
-  gap: 8px;
+  padding: clamp(9px, 0.92vw, 14px) clamp(13px, 1.18vw, 17px);
+  gap: 6px;
 }
 .l5-dual-card.compact-ex .l5-dual-rules {
-  padding: 8px 12px;
-  gap: 5px;
-  font-size: clamp(15.5px, 1.15vw, 18px);
-  line-height: 1.44;
+  padding: 7px 11px;
+  gap: 4px;
+  font-size: clamp(15px, 1.12vw, 17.5px);
+  line-height: 1.42;
 }
 .l5-dual-card.compact-ex .l5-dual-examples {
-  padding: 7px 12px;
-  gap: 4px;
+  padding: 6px 11px;
+  gap: 3px;
 }
 .l5-dual-card.compact-ex .l5-dual-ex-line {
-  font-size: clamp(15.5px, 1.14vw, 18px);
-  line-height: 1.42;
+  font-size: clamp(15px, 1.12vw, 17.5px);
+  line-height: 1.4;
+}
+.l5-dual-card.compact-ex .l5-dual-drills {
+  gap: 6px;
+}
+.l5-dual-card.compact-ex .l5-dual-dcard {
+  padding: 6px 11px;
+  font-size: clamp(15.5px, 1.16vw, 18.5px);
+  line-height: 1.45;
 }
 .l5-single-dcard {
   padding: 11px 15px;
@@ -999,6 +1007,109 @@ body.l5-no-py .l5-ruby-para.compact {
   font-size: clamp(14.5px, 1.08vw, 17px);
   color: #166534;
   font-weight: 600;
+}
+.l5-fact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.l5-fact-row {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  background: #ffffff;
+  border: 1.5px solid #e3dac8;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: clamp(15.5px, 1.18vw, 18.5px);
+  line-height: 1.48;
+  color: #182330;
+}
+.l5-wf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.l5-wf-chip {
+  background: #ffffff;
+  border: 1.5px solid #e2dac8;
+  border-radius: 9px;
+  padding: 6px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+  font-size: clamp(15.5px, 1.16vw, 18px);
+}
+.l5-wf-py {
+  color: var(--l5-blue);
+  font-weight: 700;
+  font-size: clamp(13.5px, 1vw, 15.5px);
+}
+.l5-wf-gloss {
+  width: 100%;
+  font-size: clamp(13.5px, 1.02vw, 15.5px);
+  color: #475569;
+  line-height: 1.35;
+}
+.l5-writing-panel {
+  gap: 9px;
+  padding: clamp(11px, 1.05vw, 16px) clamp(14px, 1.25vw, 18px);
+}
+.l5-writing-panel .l5-fact-list {
+  gap: 6px;
+}
+.l5-writing-panel .l5-fact-row {
+  padding: 6px 11px;
+  font-size: clamp(14.5px, 1.12vw, 17.5px);
+  line-height: 1.42;
+}
+.l5-writing-panel .l5-bridge-bar {
+  padding: 8px 13px;
+  font-size: clamp(14.5px, 1.1vw, 17px);
+}
+.l5-notice-paper {
+  background: #fdfcf8;
+  border: 2px solid #d6ccb8;
+  border-radius: 12px;
+  padding: 10px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.l5-notice-title {
+  font-size: clamp(20px, 1.62vw, 26px);
+  font-weight: 800;
+  color: #0f2b52;
+  letter-spacing: 0.35em;
+  text-align: center;
+  padding-bottom: 5px;
+  border-bottom: 1.5px solid #e5decb;
+}
+.l5-notice-block {
+  font-size: clamp(15px, 1.16vw, 18.5px);
+  line-height: 1.54;
+  color: #162231;
+  white-space: pre-line;
+  background: #effaf3;
+  border-left: 4px solid var(--l5-green);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-weight: 600;
+}
+.l5-notice-block.signoff {
+  text-align: right;
+  padding-right: 20px;
+}
+.l5-writing-game-box {
+  background: #fff6e8;
+  border: 2px solid #eab354;
+  border-radius: 12px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 .l5-dual-subhead {
   font-size: clamp(15.5px, 1.12vw, 18px);
