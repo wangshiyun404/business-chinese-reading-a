@@ -26,31 +26,25 @@
   --l5-text-sm: clamp(17px, 1.2vw, 20px);
 }
 
-/* 滚动教材顶部回切入口条 */
-.l5-enter-deck-banner {
-  max-width: 1100px;
-  margin: 14px auto 0;
-  padding: 14px 22px;
-  background: linear-gradient(135deg, #1e4d8c, #2962ad);
-  color: #fff;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  box-shadow: 0 6px 20px rgba(20, 53, 98, 0.16);
-}
-.l5-enter-deck-banner strong { font-size: 20px; }
-.l5-enter-deck-banner button {
+/* 滚动版顶部标签栏末尾「大屏翻页」标黄小标签（与「②综合练习」同款同尺寸） */
+.subnav .chip.l5-deck-chip {
   appearance: none;
-  border: 0;
-  background: #f5d38e;
-  color: #3a2602;
-  font-size: 18px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: inherit;
+  padding: 5px 12px;
+  border-radius: 16px;
+  border: 1px solid #d9a520;
+  background: #f5cf63;
+  color: #3a2600;
   font-weight: 700;
-  padding: 10px 20px;
-  border-radius: 10px;
   cursor: pointer;
+  white-space: nowrap;
+}
+.subnav .chip.l5-deck-chip:hover {
+  background: #efc13e;
+  border-color: #b88612;
+  color: #261700;
 }
 
 /* ==================== 全屏翻页模式：收起两侧与顶底冗余栏 ==================== */

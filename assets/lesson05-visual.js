@@ -428,9 +428,9 @@
       ctrlBtn = '<button type="button" class="l5-voice-btn" data-reveal-idx="1">🕳️ 挖空请学生复述</button>';
     } else if (blanksShown < totalBlanks) {
       ctrlBtn = '<button type="button" class="l5-voice-btn" data-action="reveal-next">✓ 核对第 ' + (blanksShown + 1) + '/' + totalBlanks + ' 空</button>' +
-        '<button type="button" class="l5-voice-btn" data-action="reset-reveals">👁 回到全文</button>';
+        '<button type="button" class="l5-voice-btn" data-action="reset-reveals">👁 显示原句</button>';
     } else {
-      ctrlBtn = '<button type="button" class="l5-voice-btn" data-action="reset-reveals">👁 回到全文</button>';
+      ctrlBtn = '<button type="button" class="l5-voice-btn" data-action="reset-reveals">👁 显示原句</button>';
     }
 
     return '<div class="l5-cols-2">' +
@@ -963,7 +963,7 @@
     return '<div class="l5-cols-2" style="grid-template-columns:60fr 40fr">' +
       '<div class="l5-panel">' +
         '<div class="l5-panel-title">' +
-          '<span>课文原文精读</span>' +
+          '<span>' + esc(sl.readingTitle || '课文原文精读') + '</span>' +
           '<div style="display:flex;gap:8px">' +
             '<button type="button" class="l5-voice-btn" data-voice="' + esc(sl.clip) + '">🔊 慢速朗读本段</button>' +
             (sl.clip2 ? '<button type="button" class="l5-voice-btn" data-voice="' + esc(sl.clip2) + '">🔊 朗读下一段</button>' : '') +
@@ -1178,12 +1178,15 @@
 
     var existing = document.getElementById('l5-deck-root');
     var existingBanner = document.getElementById('l5-enter-banner');
+    var existingChip = document.getElementById('l5-reenter-btn');
     var deck = (s.view === 'lesson') ? getDeck(s.lesson) : null;
+
+    if (existingBanner) existingBanner.remove();
 
     if (!deck) {
       document.body.classList.remove('l5-deck-active');
       if (existing) existing.remove();
-      if (existingBanner) existingBanner.remove();
+      if (existingChip) existingChip.remove();
       stopAudio();
       if (trialRunning) stopTrial();
       return;
@@ -1207,27 +1210,28 @@
     if (!isDeckActive(activeLessonId)) {
       document.body.classList.remove('l5-deck-active');
       if (existing) existing.remove();
-      var head = main.querySelector('.lesson-head');
-      if (head && !existingBanner) {
-        var ban = document.createElement('div');
-        ban.id = 'l5-enter-banner';
-        ban.className = 'l5-enter-deck-banner';
-        var banTitle = deck.bannerTitle || ((deck.brand || ('第' + activeLessonId + '课')) + '大教室全屏翻页课件已就绪（共 ' + slides.length + ' 页 · 音节留空标音 · 逐题揭晓 · 千问语音）');
-        ban.innerHTML = '<div><strong>📺 ' + esc(banTitle) + '</strong><div style="font-size:15px;opacity:0.9;margin-top:3px">无线翻页笔按一下逐条揭晓答案，全彩插图与课堂闯关一键直达</div></div>' +
-          '<button type="button" id="l5-reenter-btn">进入大屏翻页授课模式</button>';
-        head.after(ban);
-        ban.querySelector('#l5-reenter-btn').onclick = function () {
+      var subnav = main.querySelector('.subnav');
+      if (subnav && !existingChip) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.id = 'l5-reenter-btn';
+        chip.className = 'chip l5-deck-chip';
+        chip.title = '进入大屏翻页授课模式';
+        chip.textContent = '大屏翻页';
+        chip.onclick = function (e) {
+          e.stopPropagation();
           setDeckActive(activeLessonId, true);
           var targetIdx = slideIndexForSection(bookState().section, activeLessonId);
           setSlideIdx(activeLessonId, targetIdx);
           stepIdx = shownCount(slides[targetIdx]);
           renderDeck();
         };
+        subnav.appendChild(chip);
       }
       return;
     }
 
-    if (existingBanner) existingBanner.remove();
+    if (existingChip) existingChip.remove();
     document.body.classList.add('l5-deck-active');
     document.body.classList.toggle('l5-no-en', !showEn);
     document.body.classList.toggle('l5-no-py', !showPy);
