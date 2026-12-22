@@ -61,6 +61,10 @@ body.l5-deck-active > .wb-note-panel,
 body.l5-deck-active #sidebar {
   display: none !important;
 }
+body.l5-deck-active {
+  overflow: hidden !important;
+  overflow: clip !important;
+}
 body.l5-deck-active #app {
   height: 100dvh !important;
   width: 100vw !important;
@@ -68,11 +72,16 @@ body.l5-deck-active #app {
 body.l5-deck-active #main {
   padding: 0 !important;
   overflow: hidden !important;
+  overflow: clip !important;
   height: 100dvh !important;
   width: 100vw !important;
   background: var(--l5-paper) !important;
   display: flex;
   flex-direction: column;
+}
+body.l5-deck-active #main > .wb-whiteboard {
+  height: 100dvh !important;
+  max-height: 100dvh !important;
 }
 body.l5-deck-active #main > .subnav,
 body.l5-deck-active #main > .lesson-head,

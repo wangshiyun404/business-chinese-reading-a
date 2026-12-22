@@ -980,6 +980,19 @@
     document.body.classList.add('l5-deck-active');
     document.body.classList.toggle('l5-no-en', !showEn);
     document.body.classList.toggle('l5-no-py', !showPy);
+    main.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    var wbCanvas = main.querySelector('.wb-whiteboard');
+    if (wbCanvas && wbCanvas.offsetHeight > window.innerHeight + 4) {
+      wbCanvas.style.height = '0px';
+      window.dispatchEvent(new Event('resize'));
+    }
+    requestAnimationFrame(function () {
+      if (deckActive && document.body.classList.contains('l5-deck-active')) {
+        main.scrollTop = 0;
+      }
+    });
 
     var sl = SLIDES[slideIdx] || SLIDES[0];
     var pct = ((slideIdx + 1) / SLIDES.length * 100).toFixed(1);
