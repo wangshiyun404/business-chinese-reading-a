@@ -775,6 +775,141 @@ body.l5-no-py .l5-ruby-para.compact {
   font-weight: 600;
 }
 
+/* ==================== 双语言点左右并列讲练合一卡片（P33 教材第 85 页完整呈现） ==================== */
+.l5-dual-card {
+  padding: clamp(13px, 1.2vw, 18px) clamp(15px, 1.35vw, 20px);
+  gap: 11px;
+  border-top-width: 5px;
+}
+.l5-dual-card.theme-blue { border-top-color: var(--l5-blue); }
+.l5-dual-card.theme-green { border-top-color: var(--l5-green); }
+
+.l5-dual-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid #e6dfd1;
+}
+.l5-dual-title {
+  font-size: clamp(20px, 1.62vw, 26px);
+  font-weight: 800;
+  color: var(--l5-blue-deep);
+}
+.l5-dual-card.theme-green .l5-dual-title { color: #135436; }
+.l5-dual-origin {
+  font-size: clamp(15px, 1.12vw, 17.5px);
+  font-weight: 700;
+  color: #475569;
+  background: #f5f2ea;
+  border: 1px solid #e3dac8;
+  border-radius: 7px;
+  padding: 3px 10px;
+}
+.l5-dual-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #f3f7fd;
+  border: 1px solid #cde0f7;
+  font-size: clamp(16.5px, 1.24vw, 19.5px);
+  line-height: 1.5;
+  color: #1c2c40;
+}
+.l5-dual-card.theme-green .l5-dual-rules {
+  background: #f1faf5;
+  border-color: #bfe4ce;
+}
+.l5-dual-rule-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.l5-dual-badge {
+  flex: none;
+  font-size: clamp(14px, 1.02vw, 16px);
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--l5-blue);
+  border-radius: 5px;
+  padding: 2px 8px;
+}
+.l5-dual-card.theme-green .l5-dual-badge { background: var(--l5-green); }
+
+.l5-dual-examples {
+  background: #faf8f2;
+  border: 1px solid #e6decb;
+  border-left: 4px solid #c9973b;
+  border-radius: 10px;
+  padding: 9px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.l5-dual-subhead {
+  font-size: clamp(15.5px, 1.12vw, 18px);
+  font-weight: 800;
+  color: #7c4d09;
+  margin-bottom: 1px;
+}
+.l5-dual-drills .l5-dual-subhead {
+  color: #0f2b52;
+  margin-bottom: 2px;
+}
+.l5-dual-card.theme-green .l5-dual-drills .l5-dual-subhead { color: #135436; }
+
+.l5-dual-ex-line {
+  display: flex;
+  gap: 7px;
+  font-size: clamp(16.5px, 1.24vw, 19.5px);
+  line-height: 1.5;
+  color: #182330;
+  font-weight: 500;
+}
+.l5-dual-ex-no {
+  flex: none;
+  font-weight: 800;
+  color: #9c5708;
+}
+.l5-kw-hl {
+  color: var(--l5-cinnabar);
+  font-weight: 800;
+}
+.l5-dual-drills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.l5-dual-dcard {
+  background: #ffffff;
+  border: 1.5px solid #dcd5c5;
+  border-radius: 10px;
+  padding: 8px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: clamp(16px, 1.22vw, 19px);
+  line-height: 1.52;
+  color: #182330;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.l5-dual-dcard:hover {
+  border-color: #93b4df;
+  background: #f8fbff;
+}
+.l5-dual-dcard.just-now {
+  border-color: var(--l5-green);
+  background: #f4fbf7;
+  animation: l5RevealPop 0.45s ease-out;
+}
+.l5-dual-dline {
+  text-align: left;
+}
+
 /* 词语连线与备选词库 */
 .l5-bank-strip {
   display: flex;

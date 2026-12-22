@@ -599,6 +599,61 @@
     '</div>';
   }
 
+  function highlightKws(text, kws) {
+    var html = esc(text);
+    if (!Array.isArray(kws) || !kws.length) return html;
+    var sorted = kws.slice().sort(function (a, b) { return b.length - a.length; });
+    var pat = new RegExp('(' + sorted.map(function (w) { return esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'g');
+    return html.replace(pat, '<strong class="l5-kw-hl">$1</strong>');
+  }
+
+  /* 双语言点并列讲练合一模板（完整涵盖教材解读、例句与即学即用） */
+  function renderYydDual(sl) {
+    var seq = 0;
+    return '<div class="l5-cols-equal">' +
+      sl.blocks.map(function (blk) {
+        var isGreen = blk.theme === 'green';
+        return '<div class="l5-panel l5-dual-card ' + (isGreen ? 'theme-green' : 'theme-blue') + '">' +
+          '<div class="l5-dual-head">' +
+            '<div class="l5-dual-title">' + esc(blk.title) + '</div>' +
+            '<div class="l5-dual-origin">原句：' + highlightKws(blk.origin, blk.hl) + '</div>' +
+          '</div>' +
+          '<div class="l5-dual-rules">' +
+            blk.rules.map(function (r) {
+              return '<div class="l5-dual-rule-row"><span class="l5-dual-badge">' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>';
+            }).join('') +
+          '</div>' +
+          '<div class="l5-dual-examples">' +
+            '<div class="l5-dual-subhead">📖 教材例句</div>' +
+            blk.examples.map(function (ex, ei) {
+              return '<div class="l5-dual-ex-line"><span class="l5-dual-ex-no">' + (ei + 1) + '.</span><span>' + highlightKws(ex, blk.hl) + '</span></div>';
+            }).join('') +
+          '</div>' +
+          '<div class="l5-dual-drills">' +
+            '<div class="l5-dual-subhead">✏️ ' + esc(blk.drillTitle) + '</div>' +
+            blk.drills.map(function (d, di) {
+              seq++;
+              var k = seq;
+              var shown = isItemShown(sl, k);
+              var linesHtml = d.lines.map(function (ln) {
+                var s = esc(ln);
+                if (/_{2,}/.test(s)) {
+                  s = shown
+                    ? s.replace(/_{2,}/, '<span class="l5-inline-ans">' + esc(d.ans) + '</span>')
+                    : s.replace(/_{2,}/, '<span class="l5-inline-blank">（ ' + (di + 1) + ' ）</span>');
+                }
+                return '<div class="l5-dual-dline">' + s + '</div>';
+              }).join('');
+              return '<div class="l5-dual-dcard clickable' + (isJustNow(sl, k) ? ' just-now' : '') + '" data-reveal-idx="' + k + '" title="点击单独揭晓/隐藏此题">' +
+                linesHtml +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+      }).join('') +
+    '</div>';
+  }
+
   /* 课后/综合练习：词语连线（逐组揭晓/点击配对） + 连词成句（逐题揭晓） */
   function renderMatchAndOrder(sl) {
     var ms = ensureMatchState(sl);
@@ -869,6 +924,7 @@
       case 'proposals_scene': return renderProposalsScene(sl);
       case 'lijie': return renderLijie(sl);
       case 'yyd_vs': return renderYydVs(sl);
+      case 'yyd_dual': return renderYydDual(sl);
       case 'match_and_order': return renderMatchAndOrder(sl);
       case 'fill_10': return renderFill10(sl);
       case 'complete_dlg': return renderCompleteDlg(sl);
