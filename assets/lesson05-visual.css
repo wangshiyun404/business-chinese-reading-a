@@ -783,6 +783,22 @@ body.l5-no-py .l5-ruby-para.compact {
   color: #14532d;
   font-weight: 600;
 }
+.l5-order-item {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 6px;
+}
+.l5-order-item .l5-drill-note,
+.l5-dual-dcard .l5-drill-note {
+  flex-basis: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+.l5-keep-punc {
+  display: inline-block;
+  white-space: nowrap;
+}
 
 /* ==================== 双语言点左右并列讲练合一卡片（P33 教材第 85 页完整呈现） ==================== */
 .l5-dual-card {
@@ -856,7 +872,133 @@ body.l5-no-py .l5-ruby-para.compact {
   padding: 9px 13px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
+}
+.l5-ex-items {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.l5-dual-examples.grid-2 .l5-ex-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 12px;
+}
+.l5-dual-card.compact-ex {
+  padding: clamp(11px, 1.05vw, 15px) clamp(14px, 1.25vw, 18px);
+  gap: 8px;
+}
+.l5-dual-card.compact-ex .l5-dual-rules {
+  padding: 8px 12px;
+  gap: 5px;
+  font-size: clamp(15.5px, 1.15vw, 18px);
+  line-height: 1.44;
+}
+.l5-dual-card.compact-ex .l5-dual-examples {
+  padding: 7px 12px;
+  gap: 4px;
+}
+.l5-dual-card.compact-ex .l5-dual-ex-line {
+  font-size: clamp(15.5px, 1.14vw, 18px);
+  line-height: 1.42;
+}
+.l5-single-dcard {
+  padding: 11px 15px;
+  font-size: clamp(17.5px, 1.32vw, 21px);
+  line-height: 1.54;
+}
+
+/* 教材原题引言条 / 角色关系条 / 看图说要求条 */
+.l5-scene-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  background: #f3f7fd;
+  border: 1px solid #c5daf4;
+  border-left: 4px solid var(--l5-blue);
+  border-radius: 9px;
+  padding: 6px 12px;
+}
+.l5-scene-intro-text {
+  font-size: clamp(15px, 1.12vw, 17.5px);
+  font-weight: 800;
+  color: #13315c;
+  line-height: 1.35;
+}
+.l5-scene-rel {
+  font-size: clamp(13.5px, 1vw, 15.5px);
+  font-weight: 700;
+  color: #166534;
+  background: #eaf7f0;
+  border: 1px solid #b8e2c8;
+  border-radius: 999px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+.l5-panel.tight-dlg {
+  gap: 8px;
+  padding: clamp(11px, 1.05vw, 16px) clamp(14px, 1.25vw, 19px);
+}
+.l5-panel.tight-dlg .l5-dlg-list { gap: 6px; }
+.l5-panel.tight-dlg .l5-dlg-turn { padding: 6px 12px; }
+.l5-panel.tight-dlg .l5-ruby-para.compact {
+  font-size: clamp(18.5px, 1.4vw, 23px);
+  line-height: 2.12;
+}
+
+/* 课后理解 5+5 对称紧凑排版（全部揭晓零溢出） */
+.l5-lijie-panel {
+  gap: 9px;
+  padding: clamp(12px, 1.15vw, 17px) clamp(14px, 1.25vw, 18px);
+}
+.l5-lijie-list { gap: 7px; }
+.l5-lijie-item {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 7px 12px;
+  font-size: clamp(16.5px, 1.22vw, 19.5px);
+  line-height: 1.42;
+}
+.l5-lijie-q { font-weight: 700; color: #162231; }
+.l5-lijie-ans {
+  font-size: clamp(15px, 1.12vw, 17.5px);
+  font-weight: 800;
+  color: var(--l5-green);
+  line-height: 1.4;
+}
+.l5-lijie-pill { font-size: 14.5px; padding: 2px 11px; }
+
+.l5-prompt-strip {
+  flex: none;
+  background: #f3f7fd;
+  border: 1.5px solid #c6daf3;
+  border-left: 5px solid var(--l5-blue);
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-size: clamp(16px, 1.22vw, 19px);
+  font-weight: 800;
+  color: #13315c;
+  line-height: 1.4;
+  text-align: left;
+}
+.l5-pic-card { gap: 8px; padding: clamp(11px, 1.05vw, 16px); }
+.l5-pic-card .l5-fig-img { height: 24vh; }
+.l5-pic-tips {
+  font-size: clamp(14px, 1.02vw, 16px);
+  color: #1e4d8c;
+  background: #eef4fc;
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-weight: 700;
+}
+.l5-sub-note {
+  margin-top: 6px;
+  font-size: clamp(14.5px, 1.08vw, 17px);
+  color: #166534;
+  font-weight: 600;
 }
 .l5-dual-subhead {
   font-size: clamp(15.5px, 1.12vw, 18px);

@@ -461,8 +461,14 @@
 
   function renderDialogueScene(sl) {
     var shown = isItemShown(sl, 1);
+    var introHtml = sl.introBanner
+      ? '<div class="l5-scene-intro">' +
+          '<div class="l5-scene-intro-text">📖 ' + esc(sl.introBanner) + '</div>' +
+          (sl.relationLine ? '<div class="l5-scene-rel">' + esc(sl.relationLine) + '</div>' : '') +
+        '</div>'
+      : '';
     return '<div class="l5-cols-2" style="grid-template-columns:60fr 40fr">' +
-      '<div class="l5-panel">' +
+      '<div class="l5-panel' + (sl.introBanner ? ' tight-dlg' : '') + '">' +
         '<div class="l5-panel-title">' +
           '<span>课文对话精读</span>' +
           '<div style="display:flex;gap:8px">' +
@@ -470,6 +476,7 @@
             '<button type="button" class="l5-voice-btn ' + (mutedRole ? 'playing' : '') + '" data-action="mute-role">' + (mutedRole ? '👁 恢复显示' : '🎭 遮住「' + esc(sl.muteTarget) + '」') + '</button>' +
           '</div>' +
         '</div>' +
+        introHtml +
         '<div class="l5-dlg-list">' +
           sl.turns.map(function (t, idx) {
             var isMuted = mutedRole && t.sp === sl.muteTarget;
@@ -537,30 +544,32 @@
   function renderLijie(sl) {
     var jLen = sl.judges.length;
     return '<div class="l5-cols-equal">' +
-      '<div class="l5-panel">' +
-        '<h3 class="l5-panel-title">一、判断对错（逐题手势比 ✓ / ✗）</h3>' +
-        '<div class="l5-drill-list">' +
+      '<div class="l5-panel l5-lijie-panel">' +
+        '<h3 class="l5-panel-title">一、判断对错（全部 ' + jLen + ' 题 · 手势比 ✓ / ✗）</h3>' +
+        '<div class="l5-drill-list l5-lijie-list">' +
           sl.judges.map(function (j, idx) {
             var k = idx + 1;
             var shown = isItemShown(sl, k);
-            return '<div class="l5-drill-item clickable' + (isJustNow(sl, k) ? ' just-now' : '') + '" data-reveal-idx="' + k + '" style="flex-direction:column;align-items:flex-start">' +
-              '<div style="font-weight:700">' + esc(j[0]) + '</div>' +
-              '<span class="l5-ans-pill ' + (shown ? 'shown' : '') + '">' + (shown ? esc(j[1]) : '点击/按翻页笔看第 ' + k + ' 题') + '</span>' +
+            return '<div class="l5-drill-item l5-lijie-item clickable' + (isJustNow(sl, k) ? ' just-now' : '') + '" data-reveal-idx="' + k + '">' +
+              '<div class="l5-lijie-q">' + esc(j[0]) + '</div>' +
+              (shown
+                ? '<div class="l5-lijie-ans">' + esc(j[1]) + '</div>'
+                : '<span class="l5-ans-pill l5-lijie-pill">点击/按翻页笔看第 ' + k + ' 题</span>') +
             '</div>';
           }).join('') +
         '</div>' +
       '</div>' +
-      '<div class="l5-panel soft-blue">' +
-        '<h3 class="l5-panel-title">二、回答问题（逐题核对 · 全部 5 题）</h3>' +
-        '<div class="l5-drill-list">' +
+      '<div class="l5-panel soft-blue l5-lijie-panel">' +
+        '<h3 class="l5-panel-title">二、回答问题（全部 ' + sl.qas.length + ' 题 · 逐题核对）</h3>' +
+        '<div class="l5-drill-list l5-lijie-list">' +
           sl.qas.map(function (q, idx) {
             var k = jLen + idx + 1;
             var shown = isItemShown(sl, k);
-            return '<div class="l5-drill-item clickable' + (isJustNow(sl, k) ? ' just-now' : '') + '" data-reveal-idx="' + k + '" style="flex-direction:column;align-items:flex-start;gap:4px">' +
-              '<div style="font-weight:700">' + esc(q[0]) + '</div>' +
+            return '<div class="l5-drill-item l5-lijie-item clickable' + (isJustNow(sl, k) ? ' just-now' : '') + '" data-reveal-idx="' + k + '">' +
+              '<div class="l5-lijie-q">' + esc(q[0]) + '</div>' +
               (shown
-                ? '<div style="color:var(--l5-green);font-weight:800;font-size:var(--l5-text-sm)">答：' + esc(q[1]) + '</div>'
-                : '<span class="l5-ans-pill" style="font-size:15px;padding:2px 11px">点击/按翻页笔看第 ' + (idx + 1) + ' 题参考答案</span>') +
+                ? '<div class="l5-lijie-ans">答：' + esc(q[1]) + '</div>'
+                : '<span class="l5-ans-pill l5-lijie-pill">点击/按翻页笔看第 ' + (idx + 1) + ' 题参考答案</span>') +
             '</div>';
           }).join('') +
         '</div>' +
@@ -607,13 +616,75 @@
     return html.replace(pat, '<strong class="l5-kw-hl">$1</strong>');
   }
 
+  /* 单语言点忠实教材左右讲练模板（左：原句＋完整解读＋全部教材例句；右：全部即学即用逐题核对＋速记） */
+  function renderYydSingle(sl) {
+    var exGroups = sl.exampleGroups || [{ label: '📖 教材例句', items: sl.examples || [] }];
+    var isCompactEx = !!sl.compactExamples;
+    return '<div class="l5-cols-2" style="grid-template-columns:54fr 46fr">' +
+      '<div class="l5-panel l5-dual-card theme-blue' + (isCompactEx ? ' compact-ex' : '') + '">' +
+        '<div class="l5-dual-head">' +
+          '<div class="l5-dual-title">' + esc(sl.pointTitle) + '</div>' +
+          '<div class="l5-dual-origin">原句：' + highlightKws(sl.origin, sl.hl) + '</div>' +
+        '</div>' +
+        '<div class="l5-dual-rules">' +
+          sl.rules.map(function (r) {
+            return '<div class="l5-dual-rule-row"><span class="l5-dual-badge">' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>';
+          }).join('') +
+        '</div>' +
+        exGroups.map(function (grp) {
+          var gridCls = grp.grid2 ? ' grid-2' : '';
+          return '<div class="l5-dual-examples' + gridCls + '">' +
+            '<div class="l5-dual-subhead">' + esc(grp.label) + '</div>' +
+            '<div class="l5-ex-items">' +
+              grp.items.map(function (ex, ei) {
+                return '<div class="l5-dual-ex-line"><span class="l5-dual-ex-no">' + (ei + 1) + '.</span><span>' + highlightKws(ex, sl.hl) + '</span></div>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+      '<div class="l5-panel soft-warm l5-dual-card theme-green">' +
+        '<div class="l5-dual-head">' +
+          '<div class="l5-dual-title">✏️ ' + esc(sl.drillTitle) + '</div>' +
+        '</div>' +
+        '<div class="l5-dual-drills">' +
+          sl.drills.map(function (d, di) {
+            var k = di + 1;
+            var shown = isItemShown(sl, k);
+            var lines = d.lines || [d[0]];
+            var ans = d.ans !== undefined ? d.ans : d[1];
+            var note = d.note !== undefined ? d.note : d[2];
+            var linesHtml = lines.map(function (ln) {
+              var s = esc(ln);
+              if (/_{2,}/.test(s)) {
+                s = s.replace(/_{2,}\s*([。！？，、；：]?)/, function (_, punc) {
+                  var inner = shown
+                    ? '<span class="l5-inline-ans">' + esc(ans) + '</span>'
+                    : '<span class="l5-inline-blank">（ ' + (di + 1) + ' ）</span>';
+                  return punc ? '<span class="l5-keep-punc">' + inner + punc + '</span>' : inner;
+                });
+              }
+              return '<div class="l5-dual-dline">' + s + '</div>';
+            }).join('');
+            return '<div class="l5-dual-dcard l5-single-dcard clickable' + (isJustNow(sl, k) ? ' just-now' : '') + '" data-reveal-idx="' + k + '" title="点击单独揭晓/隐藏第 ' + k + ' 题">' +
+              linesHtml +
+              (shown && note ? '<div class="l5-drill-note">' + esc(note) + '</div>' : '') +
+            '</div>';
+          }).join('') +
+        '</div>' +
+        (sl.tip ? '<div class="l5-bridge-bar" style="margin-top:2px">' + esc(sl.tip) + '</div>' : '') +
+      '</div>' +
+    '</div>';
+  }
+
   /* 双语言点并列讲练合一模板（完整涵盖教材解读、例句与即学即用） */
   function renderYydDual(sl) {
     var seq = 0;
     return '<div class="l5-cols-equal">' +
       sl.blocks.map(function (blk) {
         var isGreen = blk.theme === 'green';
-        return '<div class="l5-panel l5-dual-card ' + (isGreen ? 'theme-green' : 'theme-blue') + '">' +
+        var exGridCls = blk.exGrid ? ' grid-2' : '';
+        return '<div class="l5-panel l5-dual-card ' + (isGreen ? 'theme-green' : 'theme-blue') + (blk.compact ? ' compact-ex' : '') + '">' +
           '<div class="l5-dual-head">' +
             '<div class="l5-dual-title">' + esc(blk.title) + '</div>' +
             '<div class="l5-dual-origin">原句：' + highlightKws(blk.origin, blk.hl) + '</div>' +
@@ -623,11 +694,13 @@
               return '<div class="l5-dual-rule-row"><span class="l5-dual-badge">' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>';
             }).join('') +
           '</div>' +
-          '<div class="l5-dual-examples">' +
+          '<div class="l5-dual-examples' + exGridCls + '">' +
             '<div class="l5-dual-subhead">📖 教材例句</div>' +
-            blk.examples.map(function (ex, ei) {
-              return '<div class="l5-dual-ex-line"><span class="l5-dual-ex-no">' + (ei + 1) + '.</span><span>' + highlightKws(ex, blk.hl) + '</span></div>';
-            }).join('') +
+            '<div class="l5-ex-items">' +
+              blk.examples.map(function (ex, ei) {
+                return '<div class="l5-dual-ex-line"><span class="l5-dual-ex-no">' + (ei + 1) + '.</span><span>' + highlightKws(ex, blk.hl) + '</span></div>';
+              }).join('') +
+            '</div>' +
           '</div>' +
           '<div class="l5-dual-drills">' +
             '<div class="l5-dual-subhead">✏️ ' + esc(blk.drillTitle) + '</div>' +
@@ -638,14 +711,18 @@
               var linesHtml = d.lines.map(function (ln) {
                 var s = esc(ln);
                 if (/_{2,}/.test(s)) {
-                  s = shown
-                    ? s.replace(/_{2,}/, '<span class="l5-inline-ans">' + esc(d.ans) + '</span>')
-                    : s.replace(/_{2,}/, '<span class="l5-inline-blank">（ ' + (di + 1) + ' ）</span>');
+                  s = s.replace(/_{2,}\s*([。！？，、；：]?)/, function (_, punc) {
+                    var inner = shown
+                      ? '<span class="l5-inline-ans">' + esc(d.ans) + '</span>'
+                      : '<span class="l5-inline-blank">（ ' + (di + 1) + ' ）</span>';
+                    return punc ? '<span class="l5-keep-punc">' + inner + punc + '</span>' : inner;
+                  });
                 }
                 return '<div class="l5-dual-dline">' + s + '</div>';
               }).join('');
               return '<div class="l5-dual-dcard clickable' + (isJustNow(sl, k) ? ' just-now' : '') + '" data-reveal-idx="' + k + '" title="点击单独揭晓/隐藏此题">' +
                 linesHtml +
+                (shown && d.note ? '<div class="l5-drill-note">' + esc(d.note) + '</div>' : '') +
               '</div>';
             }).join('') +
           '</div>' +
@@ -688,7 +765,7 @@
           '</div>' +
         '</div>' +
         (doneCount > 0
-          ? '<div class="l5-reveal-box" style="font-size:var(--l5-text-sm)"><strong>已配对（' + doneCount + '/' + pLen + '）：</strong>' + donePairs.join('　·　') + '</div>'
+          ? '<div class="l5-reveal-box" style="font-size:var(--l5-text-sm)"><strong>已配对（' + doneCount + '/' + pLen + '）：</strong>' + donePairs.join('　·　') + (doneCount === pLen && sl.matchNote ? '<div class="l5-sub-note">' + esc(sl.matchNote) + '</div>' : '') + '</div>'
           : '<div class="l5-reveal-placeholder" data-action="reveal-next">点击左右词语配对 · 或按翻页笔逐组揭晓（1/' + pLen + '）</div>') +
       '</div>' +
       '<div class="l5-panel soft-warm">' +
@@ -697,10 +774,10 @@
           sl.orders.map(function (o, idx) {
             var k = pLen + idx + 1;
             var shown = isItemShown(sl, k);
-            return '<div class="l5-drill-item clickable' + (isJustNow(sl, k) ? ' just-now' : '') + '" data-reveal-idx="' + k + '" style="flex-direction:column;align-items:flex-start;gap:6px">' +
+            return '<div class="l5-drill-item l5-order-item clickable' + (isJustNow(sl, k) ? ' just-now' : '') + '" data-reveal-idx="' + k + '">' +
               '<div style="font-weight:700;color:#182940">' + esc(o[0]) + '</div>' +
               (shown
-                ? '<div style="color:var(--l5-green);font-weight:800">✓ ' + esc(o[1]) + '</div>'
+                ? '<div style="color:var(--l5-green);font-weight:800">✓ ' + esc(o[1]) + '</div>' + (o[2] ? '<div class="l5-drill-note">' + esc(o[2]) + '</div>' : '')
                 : '<span class="l5-ans-pill">点击/按翻页笔核对第 ' + (idx + 1) + ' 题语序</span>') +
             '</div>';
           }).join('') +
@@ -794,20 +871,23 @@
   }
 
   function renderPicSpeaking(sl) {
-    return '<div class="l5-cols-3">' +
+    var cardsHtml = '<div class="l5-cols-3">' +
       sl.cards.map(function (c, idx) {
         var k = idx + 1;
         var shown = isItemShown(sl, k);
-        return '<div class="l5-panel">' +
+        return '<div class="l5-panel l5-pic-card">' +
           '<img class="l5-fig-img" src="' + esc(c.img) + '" alt="' + esc(c.title) + '">' +
-          '<div style="font-size:var(--l5-h2);font-weight:800;color:var(--l5-blue-deep);text-align:center">' + esc(c.title) + '</div>' +
-          '<div style="font-size:var(--l5-text-sm);color:var(--l5-cinnabar);font-weight:700;line-height:1.45">' + esc(c.task) + '</div>' +
+          '<div style="font-size:clamp(18px,1.42vw,22px);font-weight:800;color:var(--l5-blue-deep);text-align:center;line-height:1.35">' + esc(c.title) + '</div>' +
+          '<div style="font-size:var(--l5-text-sm);color:var(--l5-cinnabar);font-weight:700;line-height:1.42">' + esc(c.task) + '</div>' +
+          (c.tips ? '<div class="l5-pic-tips">💡 拓展建议用词：' + esc(c.tips) + '</div>' : '') +
           (shown
-            ? '<div class="l5-reveal-box' + (isJustNow(sl, k) ? ' l5-just-revealed' : '') + '" style="font-size:var(--l5-text-sm)"><strong>参考表达：</strong>' + esc(c.sample) + '</div>'
-            : '<div class="l5-reveal-placeholder" data-reveal-idx="' + k + '">请同学看图说完 → 点击/按翻页笔看图 ' + k + ' 示范</div>') +
+            ? '<div class="l5-reveal-box' + (isJustNow(sl, k) ? ' l5-just-revealed' : '') + '" style="font-size:var(--l5-text-sm);padding:9px 13px"><strong>参考表达：</strong>' + esc(c.sample) + '</div>'
+            : '<div class="l5-reveal-placeholder" data-reveal-idx="' + k + '" style="padding:9px 12px">请同学看图说完 → 点击/按翻页笔看图 ' + k + ' 示范</div>') +
         '</div>';
       }).join('') +
     '</div>';
+    if (!sl.promptBar) return cardsHtml;
+    return '<div class="l5-prompt-strip">📖 ' + esc(sl.promptBar) + '</div>' + cardsHtml;
   }
 
   function renderReadingPara(sl) {
@@ -857,6 +937,7 @@
         '<div style="font-size:var(--l5-text-sm);font-weight:700;color:#243447;line-height:1.5;text-align:center">' + esc(sl.figCaption) + '</div>' +
       '</div>' +
       '<div class="l5-panel">' +
+        (sl.taskNote ? '<div class="l5-prompt-strip" style="margin:0">🎭 ' + esc(sl.taskNote) + '</div>' : '') +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">' +
           '<div style="background:#eef5fd;border:2px solid #bdd3f0;border-radius:12px;padding:14px 16px;font-size:var(--l5-text-sm);line-height:1.55;white-space:pre-line">' + esc(sl.roleA) + '</div>' +
           '<div style="background:#effaf3;border:2px solid #b8e2c8;border-radius:12px;padding:14px 16px;font-size:var(--l5-text-sm);line-height:1.55;white-space:pre-line">' + esc(sl.roleB) + '</div>' +
@@ -870,7 +951,7 @@
     var p = Object.assign({}, sl.presets[bcardPreset]);
     if (bcardPreset === 'student') p.name = customStudentName;
     var introShown = isItemShown(sl, 1);
-    return '<div class="l5-cols-equal">' +
+    var colsHtml = '<div class="l5-cols-equal">' +
       '<div class="l5-panel soft-warm">' +
         '<div class="l5-panel-title">' +
           '<span>双语商务名片示范</span>' +
@@ -911,6 +992,8 @@
         '</div>' +
       '</div>' +
     '</div>';
+    if (!sl.promptBar) return colsHtml;
+    return '<div class="l5-prompt-strip">📝 ' + esc(sl.promptBar) + '</div>' + colsHtml;
   }
 
   function renderSlideContent(sl) {
@@ -924,6 +1007,7 @@
       case 'proposals_scene': return renderProposalsScene(sl);
       case 'lijie': return renderLijie(sl);
       case 'yyd_vs': return renderYydVs(sl);
+      case 'yyd_single': return renderYydSingle(sl);
       case 'yyd_dual': return renderYydDual(sl);
       case 'match_and_order': return renderMatchAndOrder(sl);
       case 'fill_10': return renderFill10(sl);
