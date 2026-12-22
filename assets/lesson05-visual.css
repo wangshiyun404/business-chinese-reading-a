@@ -762,6 +762,18 @@ body.l5-no-py .l5-ruby-para.compact {
   background: var(--l5-green);
   color: #ffffff;
 }
+.l5-drill-note {
+  flex-basis: 100%;
+  margin-top: 2px;
+  padding: 7px 12px;
+  background: var(--l5-green-soft);
+  border-left: 4px solid var(--l5-green);
+  border-radius: 7px;
+  font-size: clamp(16px, 1.18vw, 19px);
+  line-height: 1.48;
+  color: #14532d;
+  font-weight: 600;
+}
 
 /* 词语连线与备选词库 */
 .l5-bank-strip {

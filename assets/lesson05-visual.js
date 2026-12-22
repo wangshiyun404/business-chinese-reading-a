@@ -591,6 +591,7 @@
             return '<div class="l5-drill-item clickable' + (isJustNow(sl, k) ? ' just-now' : '') + '" data-reveal-idx="' + k + '">' +
               '<span>' + esc(d[0]) + '</span>' +
               '<span class="l5-ans-pill ' + (shown ? 'shown' : '') + '">' + (shown ? '✓ ' + esc(d[1]) : '点击/按翻页笔看第 ' + k + ' 题') + '</span>' +
+              (shown && d[2] ? '<div class="l5-drill-note">' + esc(d[2]) + '</div>' : '') +
             '</div>';
           }).join('') +
         '</div>' +
